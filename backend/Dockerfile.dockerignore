@@ -1,0 +1,14 @@
+**
+!backend/
+!backend/**
+!content/
+!content/seed.json
+!database/
+!database/migrations/
+!database/migrations/**
+backend/bin/
+backend/obj/
+backend/verification/
+backend/.env
+backend/.env.*
+backend/*.log

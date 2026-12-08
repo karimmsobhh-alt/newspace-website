@@ -1,0 +1,13 @@
+{
+  "name": "newspace-fullstack",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "npm@10.9.9",
+  "scripts": {
+    "setup": "npm --prefix frontend ci",
+    "dev": "npm --prefix frontend start",
+    "build": "node scripts/build.mjs",
+    "typecheck": "npm --prefix frontend run typecheck",
+    "test:api": "node scripts/test-api.mjs"
+  }
+}

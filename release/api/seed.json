@@ -1,0 +1,577 @@
+{
+  "schemaVersion": 1,
+  "settings": {
+    "companyName": "New Space Co.",
+    "logoUrl": "/assets/logo.png",
+    "heroImageUrl": "/assets/team.jpg",
+    "profileUrl": "",
+    "email": "info@newspacegroup.sa",
+    "pmoEmail": "pmo@newspacegroup.sa",
+    "careersEmail": "hr@newspacegroup.sa",
+    "phone": "+966 11 486 8420",
+    "mobile": "+966 58 222 6320",
+    "cr": "1009014714",
+    "unifiedNumber": "7038835596",
+    "vat": "312169188800003",
+    "licenseNumber": "168796",
+    "showCredentials": false,
+    "showEcosystem": false,
+    "ecosystem": [
+      "stc",
+      "Solutions by stc",
+      "Upsource by Solutions",
+      "Giza Systems",
+      "7B Technical Transportation Bridges"
+    ],
+    "address": {
+      "en": "Level 6, North Wing, Gate D, Al-Akaria Plaza, Olaya Road, Riyadh, Kingdom of Saudi Arabia.",
+      "ar": "الدور السادس، الجناح الشمالي، بوابة D، مبنى العقارية بلازا، طريق العليا، الرياض، المملكة العربية السعودية."
+    }
+  },
+  "locales": {
+    "en": {
+      "nav": {
+        "solutions": "Solutions",
+        "industries": "Industries",
+        "methodology": "How we work",
+        "company": "Company",
+        "contact": "Contact",
+        "careers": "Careers",
+        "privacy": "Privacy Notice",
+        "cta": "Book a consultation",
+        "explore": "Explore solutions",
+        "menu": "Menu"
+      },
+      "home": {
+        "eyebrow": "YOUR NEXT DELIVERY PARTNER",
+        "title": "Expertise that turns ambition into delivery.",
+        "description": "We help organizations in Saudi Arabia build software around their needs, simplify operations and bring the right specialists into their teams.",
+        "caption": "Local understanding. Collaborative delivery.",
+        "trust": [
+          "Riyadh-based",
+          "Engineering-led",
+          "Flexible engagement"
+        ],
+        "servicesTitle": "One partner. The capabilities you need.",
+        "servicesIntro": "From understanding your requirements to planning delivery, we connect practical engineering, quality assurance and specialist expertise around your business. AI and data advisory supports the exploration of new opportunities.",
+        "industriesTitle": "Built around your sector.",
+        "industriesIntro": "We focus on business-critical systems and operational needs where clear governance, reliable delivery and careful handling of information matter. Each engagement is shaped around your users and sector requirements.",
+        "engagementTitle": "Work with us, your way.",
+        "engagementIntro": "Choose a defined project, a managed team or targeted specialist support. We agree the scope, responsibilities and delivery arrangements around your goals, timeline and team structure.",
+        "ctaTitle": "Start with a conversation.",
+        "ctaDescription": "Share your priorities with our Riyadh team. We will help you identify a suitable next step, whether you need a new platform, operational improvements or specialist delivery support."
+      },
+      "services": [
+        {
+          "id": "custom-software",
+          "title": "Custom software",
+          "summary": "Enterprise platforms, internal portals, web applications and mobile experiences designed around the way you work.",
+          "description": "Turn business requirements into a tailored software solution. Our scope can cover discovery, business requirements documentation, user experience and interface design, prototyping, solution architecture, development and system integration. We agree security requirements, acceptance criteria and deployment arrangements with your team. Deliverables are defined in the statement of work.",
+          "deliverables": [
+            "Business requirements, agreed scope and a phased delivery roadmap",
+            "User journeys, interface prototypes and solution architecture",
+            "Application development and agreed integrations, with iterative demonstrations",
+            "Testing records, acceptance criteria and deployment and handover documentation"
+          ]
+        },
+        {
+          "id": "modernization",
+          "title": "Automation & modernization",
+          "summary": "Connect systems, simplify repetitive processes and modernize existing applications through a practical, phased plan.",
+          "description": "Assess complex back-office workflows and identify opportunities to reduce avoidable manual work and improve information flow. Scope can include process automation, API integration, application refactoring and cloud-readiness planning where appropriate. We plan transitions around system dependencies, operational constraints and business continuity rather than promising disruption-free change.",
+          "deliverables": [
+            "Workflow assessment and a prioritized improvement roadmap",
+            "Integration designs, dependency mapping and data-flow documentation",
+            "Agreed automation or application modernization increments",
+            "Transition, testing and operational handover plans"
+          ]
+        },
+        {
+          "id": "quality-engineering",
+          "title": "Quality engineering",
+          "summary": "QA, user acceptance testing and code reviews that help teams identify risks and release with greater confidence.",
+          "description": "Assess software against agreed business requirements and acceptance criteria. Scope can include quality assurance planning and execution, user acceptance testing coordination, code audits, security review and infrastructure readiness assessment. Relevant requirements relating to SAMA, personal-data protection and ZATCA are identified with the client where applicable and addressed within the agreed scope. The service is not a regulatory certification or legal opinion.",
+          "deliverables": [
+            "QA strategy, test plans and traceability to business requirements",
+            "Test execution records, defect reports and prioritized release risks",
+            "User acceptance testing coordination and acceptance evidence",
+            "Code review findings and an agreed release-readiness assessment"
+          ]
+        },
+        {
+          "id": "specialist-teams",
+          "title": "Specialist teams",
+          "summary": "Engineers, analysts, QA specialists and delivery leads matched to your project and team requirements.",
+          "description": "Extend your capacity with full-stack, back-end, front-end and mobile developers; QA and UAT specialists; business and banking operations analysts; automation engineers; and technical project management or PMO leads. Candidates are assessed through role-specific screening, proportionate verification and team-readiness evaluation. Availability, experience, on-site or hybrid arrangements in Saudi Arabia, and any replacement terms are agreed in the proposal and contract.",
+          "deliverables": [
+            "Role requirements and a candidate shortlist matched to the engagement",
+            "Technical and domain assessments with lawful, proportionate credential and reference checks",
+            "Agreed confidentiality, onboarding and team-integration arrangements",
+            "Performance review, reporting and any contracted transition or replacement arrangements"
+          ]
+        },
+        {
+          "id": "ai-data",
+          "title": "AI & data advisory",
+          "summary": "Explore practical opportunities for analytics, automation and AI with a clear view of data readiness and feasibility.",
+          "description": "A complementary advisory and research-and-development service for organizations exploring data-led improvement. We assess potential use cases, data quality, governance, security and implementation constraints. Scope can include predictive analytics concepts, performance insights and exploratory smart-system or Internet of Things opportunities. Proofs of concept are agreed separately and do not imply production readiness or guaranteed outcomes.",
+          "deliverables": [
+            "Use-case discovery and a prioritized opportunity assessment",
+            "Data-readiness, quality and governance review",
+            "Feasibility findings covering technical constraints, privacy and security considerations",
+            "A recommended next-step roadmap or a separately agreed proof-of-concept scope"
+          ]
+        }
+      ],
+      "industries": [
+        {
+          "id": "financial-services",
+          "title": "Financial services",
+          "description": "Internal workflow tools, bespoke operational portals, system integration and quality assurance for banking and financial-services requirements. Specialist engineering, business analysis, QA/UAT and PMO support can be shaped around the engagement. Security, personal-data protection and relevant sector governance requirements are agreed during discovery; no regulator approval is implied."
+        },
+        {
+          "id": "telecommunications",
+          "title": "Telecommunications & technology",
+          "description": "Software engineering, operational automation, integration and quality assurance for complex technology environments. We help define the delivery scope around connected systems, service workflows and infrastructure dependencies, with AI and data advisory available for exploratory performance and planning needs."
+        },
+        {
+          "id": "government",
+          "title": "Government & semi-government",
+          "description": "Custom digital services, internal platforms and workflow modernization shaped around local users and operating needs. Engagements can include requirements analysis, integration, quality assurance and specialist delivery support, with attention to accessibility, information handling and the client's governance requirements."
+        }
+      ],
+      "methodology": {
+        "title": "A clear path from discovery to delivery.",
+        "intro": "We make requirements, responsibilities and progress visible throughout the engagement. Four connected stages help your team make informed decisions, validate the work and prepare for sustainable operation.",
+        "steps": [
+          {
+            "title": "Discover",
+            "description": "Understand your users, operational workflows, existing systems and constraints. Document business requirements, agree scope and acceptance criteria, and identify relevant security and sector requirements."
+          },
+          {
+            "title": "Build",
+            "description": "Design and develop in manageable iterations. Use structured planning, regular demonstrations and collaborative reviews to keep priorities, decisions and delivery progress clear."
+          },
+          {
+            "title": "Validate",
+            "description": "Execute agreed QA and user acceptance tests, review code and assess release readiness. Record defects and risks, check scoped security and regulatory requirements, and agree what must be resolved before launch."
+          },
+          {
+            "title": "Support",
+            "description": "Plan deployment, knowledge transfer and operational handover. Confirm ongoing technical support, PMO reporting, service levels and escalation arrangements within the agreed support scope."
+          }
+        ],
+        "vettingTitle": "Expertise assessed for your delivery needs.",
+        "vetting": [
+          {
+            "title": "Technical & domain assessment",
+            "description": "Evaluate role-specific skills through technical interviews and practical exercises. Match software engineering, QA/UAT, automation, business analysis or delivery-management capability to the needs of the engagement."
+          },
+          {
+            "title": "Credentials & confidentiality",
+            "description": "Carry out proportionate credential, employment and reference checks where lawful. Agree confidentiality, access and personal-data handling requirements before sharing candidate information and arranging onboarding."
+          },
+          {
+            "title": "Communication & team readiness",
+            "description": "Assess communication, stakeholder collaboration and readiness to work within the client's delivery processes. Confirm responsibilities, working arrangements and the onboarding plan with both the specialist and client team."
+          },
+          {
+            "title": "Performance & continuity planning",
+            "description": "Review performance through agreed PMO governance and feedback. Address development needs and plan any transition or replacement according to contracted arrangements, with documented handover to support continuity."
+          }
+        ]
+      },
+      "engagements": [
+        {
+          "id": "project-delivery",
+          "title": "Project delivery",
+          "description": "A defined scope, agreed milestones and clear ownership from discovery through launch. Suitable for custom software, operational automation, modernization or quality assessments, with deliverables and acceptance criteria set out in the statement of work."
+        },
+        {
+          "id": "managed-teams",
+          "title": "Managed teams",
+          "description": "A dedicated cross-functional team coordinated around your priorities. Engineering, QA or operational specialists work under agreed PMO governance, reporting and service arrangements, with responsibilities and capacity reviewed as your needs evolve."
+        },
+        {
+          "id": "specialist-augmentation",
+          "title": "Specialist augmentation",
+          "description": "Targeted expertise to work alongside your existing team and address specific capability gaps. Role-specific screening, availability, experience, location, onboarding and any replacement arrangements are confirmed before the engagement begins."
+        }
+      ],
+      "company": {
+        "title": "A practical partner for complex delivery.",
+        "intro": "New Space is a Riyadh-based technology company focused on custom software, operational modernization, quality engineering and specialist delivery teams.",
+        "overview": "We connect strategic business requirements with practical technical execution for organizations across Saudi Arabia. From our office at Al-Akaria Plaza in Riyadh, we work collaboratively to define scope, build tailored solutions and make quality checks part of delivery. Our approach brings software engineering, operational analysis and project management together around each client's needs, supporting the Kingdom's digital development without losing sight of day-to-day operations.",
+        "visionTitle": "Our vision",
+        "vision": "Contribute to Saudi Arabia's digital future through thoughtful enterprise software engineering, responsible innovation and accountable delivery.",
+        "missionTitle": "Our mission",
+        "mission": "Help organizations turn important business needs into dependable digital solutions by connecting clear objectives with practical engineering and the right expertise.",
+        "valuesTitle": "The principles behind our work",
+        "values": [
+          {
+            "title": "Quality by design",
+            "description": "Agree acceptance criteria early and build review, testing and quality reporting into the delivery lifecycle."
+          },
+          {
+            "title": "Clarity throughout",
+            "description": "Make scope, responsibilities, decisions and progress visible, from business requirements to handover and support."
+          },
+          {
+            "title": "Business-led solutions",
+            "description": "Design around real users and operational needs, choosing technology to serve the business rather than for its own sake."
+          },
+          {
+            "title": "Responsible information handling",
+            "description": "Agree appropriate security, confidentiality and data-handling requirements for each engagement and include them in delivery planning."
+          }
+        ],
+        "credentialsTitle": "Company details",
+        "ecosystemTitle": "Enterprise & technology ecosystem"
+      },
+      "contact": {
+        "title": "Let's discuss your next project.",
+        "intro": "Tell us what you want to achieve. Our team will review your inquiry and contact you to discuss the next step.",
+        "name": "Full name",
+        "email": "Work email",
+        "organization": "Organization",
+        "service": "How can we help?",
+        "phone": "Phone number",
+        "message": "Project overview",
+        "submit": "Send inquiry",
+        "success": "Thank you. Your inquiry has been sent to New Space. Our team will contact you using the details you provided.",
+        "error": "We couldn't send your inquiry. Please try again or email info@newspacegroup.sa.",
+        "privacyNote": "We use the information you provide to respond to your inquiry. Please read our Privacy Notice. Do not include passwords, account details, sensitive personal information or confidential project documents.",
+        "notSure": "Not sure yet",
+        "required": "Required",
+        "contactTitle": "Speak with our Riyadh team",
+        "addressTitle": "Our office"
+      },
+      "privacy": {
+        "title": "Privacy Notice",
+        "effectiveDate": "November 2026",
+        "intro": "This notice explains how New Space Co. handles personal information received through its website and business communication channels. It describes the information used to respond to inquiries, the purposes of that use and how to contact us about your privacy.",
+        "sections": [
+          {
+            "title": "Who we are",
+            "body": "New Space Co. is based at Level 6, North Wing, Gate D, Al-Akaria Plaza, Olaya Road, Riyadh, Kingdom of Saudi Arabia. For questions about this notice or the handling of your personal information, contact info@newspacegroup.sa."
+          },
+          {
+            "title": "Information we receive",
+            "body": "When you contact us, we receive the information you choose to provide, such as your name, email address, phone number, organization, service interest and project overview. Technical information needed to operate and protect the website, such as connection and error records, may also be processed. Please do not submit passwords, account details, sensitive personal information or confidential project documents through the inquiry form. Career inquiries should be directed to hr@newspacegroup.sa rather than the sales inquiry form."
+          },
+          {
+            "title": "How we use information",
+            "body": "We use inquiry information to respond to your request, discuss relevant services, prepare a proposal where requested and manage related business communications. We may also use necessary information to maintain website security, keep appropriate business records and meet applicable obligations. Personal information is handled for specified purposes and on an applicable lawful basis. An inquiry is not a subscription to marketing communications."
+          },
+          {
+            "title": "Sharing and international handling",
+            "body": "Information may be accessed by personnel who need it to handle your request and by service providers supporting relevant website, hosting or business communication functions. Disclosure may also be necessary to meet a legal obligation. Information shared for these purposes should be limited to what is necessary and subject to appropriate confidentiality and data-protection arrangements. We do not sell or rent personal information. Any international handling of personal information is subject to applicable requirements and appropriate safeguards."
+          },
+          {
+            "title": "Retention",
+            "body": "Personal information is retained for as long as necessary for the purpose for which it was collected, including relevant follow-up, business-record and applicable legal requirements. When it is no longer needed, it should be securely deleted or anonymized, subject to any lawful retention obligation. You may contact us to ask about the handling or retention of information relating to your inquiry."
+          },
+          {
+            "title": "Security and confidentiality",
+            "body": "We take reasonable technical and organizational measures appropriate to the information and the risks involved to help protect against unauthorized access, loss, disclosure or misuse. No website or communication method can guarantee absolute security. Please use the inquiry form for a high-level overview; arrangements for sharing confidential project material should be agreed separately."
+          },
+          {
+            "title": "Your rights and privacy requests",
+            "body": "Subject to applicable Saudi personal-data protection requirements and relevant exceptions, you may request information about the processing of your personal data, access to it, a copy, correction or deletion. Where processing relies on consent, you may request its withdrawal. Send privacy requests or concerns to info@newspacegroup.sa. We may need proportionate information to verify your identity and understand your request. If a request cannot be fulfilled in full, we will explain the applicable reason. You may also raise concerns with the competent authority under the applicable procedures."
+          },
+          {
+            "title": "Cookies and website technologies",
+            "body": "Cookies and similar technologies may be used to support website functionality. Any additional use of analytics or marketing technologies will be accompanied by relevant information and choices where required. Browser settings can be used to manage cookies, although restricting them may affect some website functions."
+          },
+          {
+            "title": "Changes to this notice",
+            "body": "This notice may be updated to reflect changes in the website, business practices or applicable requirements. The current version and its effective date will be available on this page. For privacy questions, contact info@newspacegroup.sa or write to our Riyadh office."
+          }
+        ]
+      },
+      "careers": {
+        "title": "Build meaningful solutions with us.",
+        "intro": "Interested in working with New Space? Contact our talent team at hr@newspacegroup.sa to learn about current opportunities and the skills relevant to our delivery needs. Please keep recruitment inquiries separate from project and commercial inquiries.",
+        "cta": "Contact our talent team"
+      },
+      "footer": {
+        "description": "Custom software, modernized operations and specialist delivery teams. Based in Riyadh, serving organizations across Saudi Arabia.",
+        "copyright": "© 2026 New Space Co.",
+        "rights": "All rights reserved.",
+        "profile": "Download company profile"
+      }
+    },
+    "ar": {
+      "nav": {
+        "solutions": "الحلول",
+        "industries": "القطاعات",
+        "methodology": "آلية العمل",
+        "company": "الشركة",
+        "contact": "تواصل معنا",
+        "careers": "الفرص المهنية",
+        "privacy": "إشعار الخصوصية",
+        "cta": "احجز استشارة",
+        "explore": "استكشف الحلول",
+        "menu": "القائمة"
+      },
+      "home": {
+        "eyebrow": "شريكك في رحلة التنفيذ",
+        "title": "خبرات تحوّل الطموح إلى إنجاز.",
+        "description": "نساعد المؤسسات في المملكة العربية السعودية على تطوير برمجيات تلائم احتياجاتها، وتبسيط عملياتها، وتعزيز فرقها بالكفاءات المناسبة.",
+        "caption": "فهم محلي. وتنفيذ بروح التعاون.",
+        "trust": [
+          "مقرنا في الرياض",
+          "نهج هندسي في التنفيذ",
+          "نماذج تعاقد مرنة"
+        ],
+        "servicesTitle": "شريك واحد. وقدرات تلائم احتياجاتك.",
+        "servicesIntro": "من فهم متطلباتك إلى التخطيط للتنفيذ، نجمع الهندسة العملية وضمان الجودة والخبرات المتخصصة لخدمة أعمالك. وتدعم استشارات الذكاء الاصطناعي والبيانات استكشاف فرص جديدة.",
+        "industriesTitle": "حلول مبنية حول احتياجات قطاعك.",
+        "industriesIntro": "نركّز على الأنظمة الحيوية واحتياجات التشغيل التي تتطلب حوكمة واضحة، وتنفيذًا موثوقًا، وتعاملًا مسؤولًا مع المعلومات. ونصوغ كل مشروع وفق احتياجات المستخدمين ومتطلبات القطاع.",
+        "engagementTitle": "تعاون يناسب طريقة عملك.",
+        "engagementIntro": "اختر مشروعًا محدد النطاق، أو فريقًا مُدارًا، أو دعمًا بخبرات متخصصة. نتفق على النطاق والمسؤوليات وترتيبات التنفيذ بما يلائم أهدافك وجدولك الزمني وهيكل فريقك.",
+        "ctaTitle": "لنبدأ بحوار.",
+        "ctaDescription": "شارك فريقنا في الرياض أولوياتك، لنساعدك على تحديد الخطوة المناسبة؛ سواء كنت تحتاج إلى منصة جديدة، أو تطوير العمليات، أو دعم التنفيذ بكفاءات متخصصة."
+      },
+      "services": [
+        {
+          "id": "custom-software",
+          "title": "البرمجيات المخصصة",
+          "summary": "منصات مؤسسية وبوابات داخلية وتطبيقات ويب وجوال مصممة حول طريقة عملك.",
+          "description": "حوّل متطلبات أعمالك إلى حل برمجي مصمم لاحتياجاتك. يمكن أن يشمل النطاق دراسة الاحتياج، وتوثيق متطلبات الأعمال، وتصميم تجربة المستخدم والواجهات، والنماذج الأولية، وتصميم بنية الحل، والتطوير، وتكامل الأنظمة. نتفق مع فريقك على متطلبات الأمان ومعايير القبول وترتيبات الإطلاق، وتُحدَّد المخرجات في وثيقة نطاق العمل.",
+          "deliverables": [
+            "وثائق متطلبات الأعمال والنطاق المتفق عليه وخارطة تنفيذ مرحلية",
+            "رحلات المستخدم ونماذج الواجهات وتصميم بنية الحل",
+            "تطوير التطبيقات والتكاملات المتفق عليها مع عروض دورية للتقدم",
+            "سجلات الاختبار ومعايير القبول ووثائق الإطلاق ونقل المعرفة والتسليم"
+          ]
+        },
+        {
+          "id": "modernization",
+          "title": "الأتمتة وتحديث الأنظمة",
+          "summary": "ربط الأنظمة وتبسيط الإجراءات المتكررة وتحديث التطبيقات القائمة وفق خطة عملية متدرجة.",
+          "description": "ندرس إجراءات العمل الداخلية المعقّدة لتحديد فرص تقليل الأعمال اليدوية غير الضرورية وتحسين تدفق المعلومات. يمكن أن يشمل النطاق أتمتة العمليات، والتكامل عبر واجهات برمجة التطبيقات، وإعادة هيكلة التطبيقات، والتخطيط للجاهزية السحابية عند ملاءمتها. ونخطط للانتقال بمراعاة ترابط الأنظمة والقيود التشغيلية واستمرارية الأعمال، دون تقديم وعود بانتقال خالٍ من التعطّل.",
+          "deliverables": [
+            "تقييم إجراءات العمل وخارطة للتحسين مرتبة حسب الأولوية",
+            "تصاميم التكامل وتوثيق اعتماد الأنظمة وتدفق البيانات",
+            "مراحل أتمتة أو تحديث تطبيقات وفق النطاق المتفق عليه",
+            "خطط الانتقال والاختبار والتسليم للفرق التشغيلية"
+          ]
+        },
+        {
+          "id": "quality-engineering",
+          "title": "هندسة الجودة",
+          "summary": "ضمان الجودة واختبارات قبول المستخدم ومراجعة الشفرة البرمجية لتحديد المخاطر وتعزيز الثقة قبل الإطلاق.",
+          "description": "نقيّم البرمجيات وفق متطلبات الأعمال ومعايير القبول المتفق عليها. يمكن أن يشمل النطاق تخطيط اختبارات الجودة وتنفيذها، وتنسيق اختبارات قبول المستخدم، وتدقيق الشفرة البرمجية، ومراجعة الأمان، وتقييم جاهزية البنية التحتية. وتُحدَّد مع العميل المتطلبات ذات الصلة بالبنك المركزي السعودي وحماية البيانات الشخصية وهيئة الزكاة والضريبة والجمارك عند انطباقها، وتُعالَج ضمن النطاق المتفق عليه. لا تمثل هذه الخدمة شهادة اعتماد رقابي أو رأيًا قانونيًا.",
+          "deliverables": [
+            "استراتيجية ضمان الجودة وخطط الاختبار وربطها بمتطلبات الأعمال",
+            "سجلات تنفيذ الاختبارات وتقارير العيوب ومخاطر الإطلاق مرتبة حسب الأولوية",
+            "تنسيق اختبارات قبول المستخدم وتوثيق أدلة القبول",
+            "نتائج مراجعة الشفرة البرمجية وتقييم جاهزية الإطلاق وفق المعايير المتفق عليها"
+          ]
+        },
+        {
+          "id": "specialist-teams",
+          "title": "الفرق المتخصصة",
+          "summary": "مهندسون ومحللون وخبراء جودة وقادة تنفيذ وفق متطلبات مشروعك وفريقك.",
+          "description": "عزّز قدرة فريقك بمطوري الحلول المتكاملة والواجهات الخلفية والأمامية وتطبيقات الجوال، ومتخصصي ضمان الجودة واختبارات قبول المستخدم، ومحللي الأعمال والعمليات المصرفية، ومهندسي الأتمتة، وقادة المشاريع التقنية ومكتب إدارة المشاريع. يخضع المرشحون لتقييم يناسب الدور، وتحقق متناسب مع متطلباته، وتقييم للجاهزية للعمل ضمن الفريق. وتُحدَّد الإتاحة والخبرة والعمل الحضوري أو الهجين داخل المملكة وأي شروط للاستبدال في العرض والعقد.",
+          "deliverables": [
+            "متطلبات الأدوار وقائمة مرشحين مختصرة تناسب المشروع",
+            "تقييمات فنية وتخصصية والتحقق من المؤهلات والمراجع بصورة نظامية ومتناسبة",
+            "ترتيبات متفق عليها للسرية والتهيئة والاندماج في الفريق",
+            "مراجعات الأداء والتقارير وأي ترتيبات تعاقدية للانتقال أو الاستبدال"
+          ]
+        },
+        {
+          "id": "ai-data",
+          "title": "استشارات الذكاء الاصطناعي والبيانات",
+          "summary": "استكشف فرصًا عملية للتحليلات والأتمتة والذكاء الاصطناعي مع فهم واضح لجاهزية البيانات وجدوى التنفيذ.",
+          "description": "خدمة استشارية مكملة في مجال البحث والتطوير للمؤسسات التي تستكشف التحسين القائم على البيانات. نقيّم حالات الاستخدام المحتملة وجودة البيانات وحوكمتها والأمان وقيود التنفيذ. يمكن أن يشمل النطاق تصورات للتحليلات التنبؤية ومؤشرات الأداء وفرصًا استكشافية للأنظمة الذكية أو إنترنت الأشياء. ويُتَّفق على نماذج إثبات المفهوم بصورة مستقلة، دون أن تعني جاهزية للتشغيل الفعلي أو نتائج مضمونة.",
+          "deliverables": [
+            "دراسة حالات الاستخدام وتقييم الفرص وترتيبها حسب الأولوية",
+            "مراجعة جاهزية البيانات وجودتها وحوكمتها",
+            "نتائج دراسة الجدوى بما يشمل القيود التقنية واعتبارات الخصوصية والأمان",
+            "خارطة للخطوات التالية أو نطاق مستقل متفق عليه لنموذج إثبات مفهوم"
+          ]
+        }
+      ],
+      "industries": [
+        {
+          "id": "financial-services",
+          "title": "الخدمات المالية",
+          "description": "أدوات لإجراءات العمل الداخلية، وبوابات تشغيلية مخصصة، وتكامل للأنظمة، وضمان جودة يلائم متطلبات البنوك والخدمات المالية. يمكن تحديد دعم هندسة البرمجيات وتحليل الأعمال واختبارات الجودة وقبول المستخدم ومكتب إدارة المشاريع وفق المشروع. ويُتَّفق على متطلبات الأمان وحماية البيانات الشخصية وحوكمة القطاع خلال دراسة الاحتياج، دون الإيحاء باعتماد من جهة رقابية."
+        },
+        {
+          "id": "telecommunications",
+          "title": "الاتصالات والتقنية",
+          "description": "هندسة برمجيات وأتمتة عمليات وتكامل أنظمة وضمان جودة للبيئات التقنية المعقّدة. نساعد في تحديد نطاق التنفيذ بمراعاة الأنظمة المترابطة وإجراءات تقديم الخدمات واعتماد البنية التحتية، مع إمكانية الاستفادة من استشارات الذكاء الاصطناعي والبيانات لاستكشاف احتياجات الأداء والتخطيط."
+        },
+        {
+          "id": "government",
+          "title": "الجهات الحكومية وشبه الحكومية",
+          "description": "خدمات رقمية مخصصة ومنصات داخلية وتحديث لإجراءات العمل وفق احتياجات المستخدمين والعمليات المحلية. يمكن أن تشمل المشاريع تحليل المتطلبات والتكامل وضمان الجودة ودعم التنفيذ بخبرات متخصصة، مع مراعاة سهولة الوصول والتعامل مع المعلومات ومتطلبات الحوكمة لدى الجهة."
+        }
+      ],
+      "methodology": {
+        "title": "مسار واضح من فهم الاحتياج إلى التنفيذ.",
+        "intro": "نجعل المتطلبات والمسؤوليات والتقدم واضحة طوال المشروع. تساعد أربع مراحل مترابطة فريقك على اتخاذ قرارات مدروسة، والتحقق من العمل، والاستعداد للتشغيل المستدام.",
+        "steps": [
+          {
+            "title": "الاكتشاف",
+            "description": "فهم المستخدمين وإجراءات التشغيل والأنظمة القائمة والقيود. توثيق متطلبات الأعمال، والاتفاق على النطاق ومعايير القبول، وتحديد متطلبات الأمان والقطاع ذات الصلة."
+          },
+          {
+            "title": "التطوير",
+            "description": "تصميم الحل وتطويره على مراحل قابلة للإدارة. يضمن التخطيط المنظم والعروض الدورية والمراجعة المشتركة وضوح الأولويات والقرارات وتقدم التنفيذ."
+          },
+          {
+            "title": "التحقق",
+            "description": "تنفيذ اختبارات الجودة وقبول المستخدم المتفق عليها، ومراجعة الشفرة البرمجية وتقييم جاهزية الإطلاق. توثيق العيوب والمخاطر، وفحص متطلبات الأمان والمتطلبات التنظيمية ضمن النطاق، والاتفاق على ما يلزم معالجته قبل الإطلاق."
+          },
+          {
+            "title": "الدعم",
+            "description": "التخطيط للإطلاق ونقل المعرفة والتسليم التشغيلي. تحديد الدعم التقني المستمر وتقارير مكتب إدارة المشاريع ومستويات الخدمة وآلية التصعيد وفق نطاق الدعم المتفق عليه."
+          }
+        ],
+        "vettingTitle": "خبرات تُقيَّم وفق احتياجات التنفيذ.",
+        "vetting": [
+          {
+            "title": "التقييم الفني والتخصصي",
+            "description": "تقييم المهارات المطلوبة لكل دور من خلال مقابلات فنية وتمارين عملية. مطابقة قدرات هندسة البرمجيات أو اختبارات الجودة وقبول المستخدم أو الأتمتة أو تحليل الأعمال أو إدارة التنفيذ مع احتياجات المشروع."
+          },
+          {
+            "title": "التحقق من المؤهلات والسرية",
+            "description": "إجراء تحقق متناسب من المؤهلات والسجل المهني والمراجع حيث تسمح الأنظمة. الاتفاق على متطلبات السرية والصلاحيات والتعامل مع البيانات الشخصية قبل مشاركة معلومات المرشحين وترتيب تهيئتهم للعمل."
+          },
+          {
+            "title": "التواصل والجاهزية للعمل الجماعي",
+            "description": "تقييم التواصل والتعاون مع أصحاب المصلحة والجاهزية للعمل ضمن إجراءات التنفيذ لدى العميل. تأكيد المسؤوليات وترتيبات العمل وخطة التهيئة مع المتخصص وفريق العميل."
+          },
+          {
+            "title": "الأداء والتخطيط للاستمرارية",
+            "description": "مراجعة الأداء من خلال حوكمة مكتب إدارة المشاريع والملاحظات المتفق عليها. معالجة احتياجات التطوير والتخطيط لأي انتقال أو استبدال وفق الترتيبات التعاقدية، مع تسليم موثق يدعم استمرارية العمل."
+          }
+        ]
+      },
+      "engagements": [
+        {
+          "id": "project-delivery",
+          "title": "تنفيذ المشاريع",
+          "description": "نطاق محدد ومراحل متفق عليها ومسؤوليات واضحة من دراسة الاحتياج حتى الإطلاق. يناسب تطوير البرمجيات المخصصة وأتمتة العمليات وتحديث الأنظمة أو تقييمات الجودة، مع تحديد المخرجات ومعايير القبول في وثيقة نطاق العمل."
+        },
+        {
+          "id": "managed-teams",
+          "title": "الفرق المُدارة",
+          "description": "فريق متخصص متعدد المهارات يعمل وفق أولوياتك. يتعاون مهندسون وخبراء جودة أو تشغيل ضمن حوكمة وتقارير وترتيبات خدمة متفق عليها بإشراف مكتب إدارة المشاريع، مع مراجعة المسؤوليات والقدرة التنفيذية مع تطور احتياجاتك."
+        },
+        {
+          "id": "specialist-augmentation",
+          "title": "تعزيز الفرق بخبرات متخصصة",
+          "description": "خبرات محددة تعمل إلى جانب فريقك لمعالجة احتياجات مهارية بعينها. يُتَّفق على التقييم المناسب للدور والإتاحة والخبرة وموقع العمل والتهيئة وأي ترتيبات للاستبدال قبل بدء التعاون."
+        }
+      ],
+      "company": {
+        "title": "شريك عملي للمشاريع المعقّدة.",
+        "intro": "نيو سبيس شركة تقنية مقرها الرياض، تركز على البرمجيات المخصصة وتحديث العمليات وهندسة الجودة وفرق التنفيذ المتخصصة.",
+        "overview": "نربط متطلبات الأعمال الاستراتيجية بالتنفيذ التقني العملي للمؤسسات في المملكة العربية السعودية. من مكتبنا في العقارية بلازا بالرياض، نعمل بروح التعاون لتحديد النطاق وتطوير حلول مخصصة وإدماج مراجعات الجودة في التنفيذ. يجمع نهجنا بين هندسة البرمجيات والتحليل التشغيلي وإدارة المشاريع حول احتياجات كل عميل، دعمًا للتطور الرقمي في المملكة مع مراعاة العمليات اليومية.",
+        "visionTitle": "رؤيتنا",
+        "vision": "الإسهام في المستقبل الرقمي للمملكة العربية السعودية من خلال هندسة مؤسسية مدروسة، وابتكار مسؤول، وتنفيذ يقوم على وضوح المسؤولية.",
+        "missionTitle": "رسالتنا",
+        "mission": "مساعدة المؤسسات على تحويل احتياجات الأعمال المهمة إلى حلول رقمية يمكن الاعتماد عليها، بربط الأهداف الواضحة بالهندسة العملية والخبرات المناسبة.",
+        "valuesTitle": "المبادئ التي توجه عملنا",
+        "values": [
+          {
+            "title": "الجودة منذ التصميم",
+            "description": "الاتفاق مبكرًا على معايير القبول وإدماج المراجعة والاختبار وتقارير الجودة في دورة التنفيذ."
+          },
+          {
+            "title": "الوضوح في كل مرحلة",
+            "description": "إظهار النطاق والمسؤوليات والقرارات والتقدم بوضوح، من متطلبات الأعمال إلى التسليم والدعم."
+          },
+          {
+            "title": "حلول تقودها احتياجات الأعمال",
+            "description": "التصميم حول المستخدمين والاحتياجات التشغيلية الفعلية، واختيار التقنية لخدمة الأعمال لا لمجرد استخدامها."
+          },
+          {
+            "title": "التعامل المسؤول مع المعلومات",
+            "description": "الاتفاق على متطلبات الأمان والسرية والتعامل مع البيانات المناسبة لكل مشروع وإدراجها في التخطيط للتنفيذ."
+          }
+        ],
+        "credentialsTitle": "بيانات الشركة",
+        "ecosystemTitle": "منظومة الأعمال والتقنية"
+      },
+      "contact": {
+        "title": "لنتحدث عن مشروعك القادم.",
+        "intro": "أخبرنا بما تريد تحقيقه. سيراجع فريقنا طلبك ويتواصل معك لمناقشة الخطوة التالية.",
+        "name": "الاسم الكامل",
+        "email": "البريد الإلكتروني للعمل",
+        "organization": "اسم المؤسسة",
+        "service": "كيف يمكننا مساعدتك؟",
+        "phone": "رقم الهاتف",
+        "message": "نبذة عن المشروع",
+        "submit": "إرسال الطلب",
+        "success": "شكرًا لك. تم إرسال طلبك إلى نيو سبيس، وسيتواصل معك فريقنا باستخدام بيانات الاتصال التي قدمتها.",
+        "error": "تعذّر إرسال طلبك. يُرجى المحاولة مرة أخرى أو مراسلتنا عبر info@newspacegroup.sa.",
+        "privacyNote": "نستخدم المعلومات التي تقدمها للرد على طلبك. يُرجى الاطلاع على إشعار الخصوصية، وعدم تضمين كلمات مرور أو تفاصيل حسابات أو معلومات شخصية حساسة أو مستندات سرية تخص المشروع.",
+        "notSure": "لم أحدد احتياجي بعد",
+        "required": "مطلوب",
+        "contactTitle": "تواصل مع فريقنا في الرياض",
+        "addressTitle": "مكتبنا"
+      },
+      "privacy": {
+        "title": "إشعار الخصوصية",
+        "effectiveDate": "نوفمبر ٢٠٢٦",
+        "intro": "يوضح هذا الإشعار كيفية تعامل شركة نيو سبيس مع المعلومات الشخصية التي تتلقاها عبر موقعها الإلكتروني وقنوات التواصل المهنية. ويبيّن المعلومات المستخدمة للرد على الاستفسارات، وأغراض استخدامها، وكيفية التواصل معنا بشأن خصوصيتك.",
+        "sections": [
+          {
+            "title": "من نحن",
+            "body": "يقع مقر شركة نيو سبيس في الدور السادس، الجناح الشمالي، بوابة D، مبنى العقارية بلازا، طريق العليا، الرياض، المملكة العربية السعودية. لأي سؤال بشأن هذا الإشعار أو التعامل مع معلوماتك الشخصية، تواصل عبر info@newspacegroup.sa."
+          },
+          {
+            "title": "المعلومات التي نتلقاها",
+            "body": "عند تواصلك معنا، نتلقى المعلومات التي تختار تقديمها، مثل الاسم والبريد الإلكتروني ورقم الهاتف واسم المؤسسة والخدمة المطلوبة ونبذة عن المشروع. وقد تُعالَج أيضًا معلومات تقنية لازمة لتشغيل الموقع وحمايته، مثل سجلات الاتصال والأخطاء. يُرجى عدم إرسال كلمات مرور أو تفاصيل حسابات أو معلومات شخصية حساسة أو مستندات سرية تخص المشروع عبر نموذج الاستفسار. وتُوجَّه الاستفسارات المهنية إلى hr@newspacegroup.sa بدلًا من نموذج الاستفسارات التجارية."
+          },
+          {
+            "title": "كيفية استخدام المعلومات",
+            "body": "نستخدم معلومات الاستفسار للرد على طلبك ومناقشة الخدمات ذات الصلة وإعداد عرض عند طلبه وإدارة التواصل المهني المرتبط به. وقد نستخدم المعلومات الضرورية للحفاظ على أمن الموقع والاحتفاظ بالسجلات المهنية المناسبة والوفاء بالالتزامات المنطبقة. ويجري التعامل مع المعلومات الشخصية لأغراض محددة وعلى أساس نظامي منطبق. لا يُعد إرسال الاستفسار اشتراكًا في الرسائل التسويقية."
+          },
+          {
+            "title": "المشاركة والتعامل الدولي مع البيانات",
+            "body": "قد يطّلع على المعلومات الموظفون الذين يحتاجون إليها لمعالجة طلبك، ومقدمو الخدمات الذين يدعمون وظائف الموقع أو الاستضافة أو التواصل المهني ذات الصلة. وقد يلزم الإفصاح للوفاء بالتزام نظامي. وينبغي أن تقتصر المعلومات المشتركة لهذه الأغراض على القدر الضروري، وأن تخضع لترتيبات مناسبة للسرية وحماية البيانات. لا نبيع المعلومات الشخصية أو نؤجرها. ويخضع أي تعامل دولي مع المعلومات الشخصية للمتطلبات المنطبقة والضمانات المناسبة."
+          },
+          {
+            "title": "الاحتفاظ بالمعلومات",
+            "body": "يُحتفَظ بالمعلومات الشخصية للمدة اللازمة للغرض الذي جُمعت من أجله، بما يشمل المتابعة ذات الصلة ومتطلبات السجلات المهنية والمتطلبات النظامية المنطبقة. وعند انتهاء الحاجة إليها، ينبغي حذفها بصورة آمنة أو إزالة ما يحدد الهوية منها، مع مراعاة أي التزام نظامي بالاحتفاظ. يمكنك التواصل معنا للاستفسار عن التعامل مع المعلومات المتعلقة بطلبك أو مدة الاحتفاظ بها."
+          },
+          {
+            "title": "الأمان والسرية",
+            "body": "نتخذ تدابير تقنية وتنظيمية معقولة تتناسب مع المعلومات والمخاطر المرتبطة بها للمساعدة في حمايتها من الوصول غير المصرح به أو الفقد أو الإفصاح أو إساءة الاستخدام. لا يمكن لأي موقع أو وسيلة تواصل ضمان أمان مطلق. يُرجى استخدام نموذج الاستفسار لتقديم نبذة عامة، والاتفاق بصورة مستقلة على ترتيبات مشاركة المواد السرية الخاصة بالمشروع."
+          },
+          {
+            "title": "حقوقك وطلبات الخصوصية",
+            "body": "وفق متطلبات حماية البيانات الشخصية السعودية المنطبقة والاستثناءات ذات الصلة، يمكنك طلب معلومات عن معالجة بياناتك الشخصية، أو الوصول إليها، أو الحصول على نسخة منها، أو تصحيحها، أو حذفها. وإذا استندت المعالجة إلى الموافقة، يمكنك طلب سحبها. أرسل طلبات الخصوصية أو ملاحظاتك إلى info@newspacegroup.sa. وقد نحتاج إلى معلومات متناسبة للتحقق من هويتك وفهم طلبك. وإذا تعذّر تنفيذ الطلب بالكامل، فسنوضح السبب المنطبق. ويمكنك كذلك عرض مخاوفك على الجهة المختصة وفق الإجراءات المنطبقة."
+          },
+          {
+            "title": "ملفات تعريف الارتباط وتقنيات الموقع",
+            "body": "قد تُستخدم ملفات تعريف الارتباط والتقنيات المشابهة لدعم وظائف الموقع. وسيصاحب أي استخدام إضافي لتقنيات التحليل أو التسويق توفير المعلومات والخيارات ذات الصلة حيثما يلزم. ويمكن إدارة ملفات تعريف الارتباط من خلال إعدادات المتصفح، مع العلم أن تقييدها قد يؤثر في بعض وظائف الموقع."
+          },
+          {
+            "title": "تحديث هذا الإشعار",
+            "body": "قد يُحدَّث هذا الإشعار ليعكس التغييرات في الموقع أو الممارسات المهنية أو المتطلبات المنطبقة. وستكون النسخة الحالية وتاريخ سريانها متاحين في هذه الصفحة. لأي سؤال بشأن الخصوصية، تواصل عبر info@newspacegroup.sa أو اكتب إلى مكتبنا في الرياض."
+          }
+        ]
+      },
+      "careers": {
+        "title": "شاركنا تطوير حلول ذات قيمة.",
+        "intro": "هل ترغب في العمل مع نيو سبيس؟ تواصل مع فريق استقطاب الكفاءات عبر hr@newspacegroup.sa للتعرف على الفرص الحالية والمهارات التي تناسب احتياجات التنفيذ لدينا. يُرجى فصل الاستفسارات المهنية عن استفسارات المشاريع والأعمال التجارية.",
+        "cta": "تواصل مع فريق استقطاب الكفاءات"
+      },
+      "footer": {
+        "description": "برمجيات مخصصة، وعمليات حديثة، وفرق تنفيذ متخصصة. مقرنا الرياض، ونخدم المؤسسات في أنحاء المملكة العربية السعودية.",
+        "copyright": "© ٢٠٢٦ شركة نيو سبيس",
+        "rights": "جميع الحقوق محفوظة.",
+        "profile": "تحميل الملف التعريفي للشركة"
+      }
+    }
+  }
+}
