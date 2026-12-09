@@ -23,8 +23,7 @@ export class PublicComponent implements OnDestroy {
   form = { name: '', email: '', organization: '', service: 'not-sure', phone: '', message: '', website: '' };
   constructor() {
     this.subscription = this.route.paramMap.subscribe(params => {
-      const lang = params.get('lang');
-      this.site.setLocale(lang === 'ar' ? 'ar' : 'en');
+      this.site.setLocale(this.route.snapshot.data['lang'] === 'en' ? 'en' : 'ar');
       this.page.set(params.get('page') || (params.get('id') ? 'service' : 'home'));
       this.detail.set(params.get('id') ? this.site.text()?.services.find(s => s.id === params.get('id')) || null : null);
       this.menuOpen.set(false);
@@ -45,11 +44,11 @@ export class PublicComponent implements OnDestroy {
   get t() { return this.site.text(); }
   get settings() { return this.site.document()?.settings; }
   get isArabic() { return this.site.locale() === 'ar'; }
-  link(page = '') { return ['/', this.site.locale(), ...page.split('/').filter(Boolean)]; }
+  link(page = '') { return this.site.path(this.site.locale(), page); }
   oppositeLanguage() {
     const locale: Locale = this.isArabic ? 'en' : 'ar';
-    const target = this.page() === 'home' ? [] : this.page() === 'service' ? ['solutions', this.detail()?.id || ''] : [this.page()];
-    void this.router.navigate(['/', locale, ...target], { queryParamsHandling: 'preserve' });
+    const target = this.page() === 'home' ? '' : this.page() === 'service' ? 'solutions/' + (this.detail()?.id || '') : this.page();
+    void this.router.navigate(this.site.path(locale, target), { queryParamsHandling: 'preserve' });
   }
   text(en: string, ar: string) { return this.isArabic ? ar : en; }
   skipToContent() { document.getElementById('main-content')?.focus(); }

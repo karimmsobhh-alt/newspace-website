@@ -64,6 +64,10 @@ export class SiteService {
     document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
     try { localStorage.setItem('newspace-locale', locale); } catch { /* Choice applies to this page only. */ }
   }
+  /** Router commands for a public page: Arabic at the root (/solutions), English under /en (/en/solutions). */
+  path(locale: Locale, page = ''): string[] {
+    return ['/', ...(locale === 'en' ? ['en'] : []), ...page.split('/').filter(Boolean)];
+  }
   /** Last language the visitor used; routes without a language segment (such as /admin) start in it. */
   storedLocale(fallback: Locale = 'ar'): Locale {
     try {

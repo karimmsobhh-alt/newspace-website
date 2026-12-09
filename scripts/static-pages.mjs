@@ -10,7 +10,9 @@ const shell = readFileSync(join(output, 'index.html'), 'utf8');
 const base = shell.match(/<base href="([^"]+)"/)?.[1] || '/';
 const siteUrl = config.siteUrl ? new URL(config.siteUrl.endsWith('/') ? config.siteUrl : config.siteUrl + '/') : null;
 const e = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const link = (locale, page = '') => `${base}${locale}/${page ? page + '/' : ''}`;
+// Arabic is the default language at the root; English lives under en/.
+const prefix = locale => locale === 'en' ? 'en/' : '';
+const link = (locale, page = '') => `${base}${prefix(locale)}${page ? page + '/' : ''}`;
 const article = (title, description) => `<article><h2>${e(title)}</h2><p>${e(description)}</p></article>`;
 const list = items => `<ul>${items.map(item => `<li>${e(item)}</li>`).join('')}</ul>`;
 const routes = [];
@@ -53,21 +55,22 @@ function page(locale, name = '', service = null) {
       content = `<a class="button" href="mailto:${e(s.careersEmail)}">${e(t.careers.cta)}</a>`; break;
     default: throw new Error('Unknown public snapshot route');
   }
-  const path = locale + (service ? '/solutions/' + service.id : name ? '/' + name : '') + '/';
+  const rest = service ? 'solutions/' + service.id + '/' : name ? name + '/' : '';
+  const path = prefix(locale) + rest;
+  const alternatePath = prefix(locale === 'en' ? 'ar' : 'en') + rest;
   const nav = ['solutions','industries','methodology','company','contact'].map(item => `<a href="${link(locale,item)}">${e(t.nav[item])}</a>`).join('');
   const body = `<header class="site-header"><a class="brand" href="${link(locale)}"><img src="${base}assets/logo.png" alt="New Space"></a><nav class="desktop-nav">${nav}</nav><a class="language-button" href="${link(locale==='en'?'ar':'en',service ? 'solutions/'+service.id : name)}">${locale==='en'?'العربية':'English'}</a></header><main>${name ? `<section class="page-hero"><h1>${e(title)}</h1><p>${e(description)}</p></section><section class="section policy-content">${content}</section>` : content}</main><footer class="site-footer"><a href="${link(locale,'privacy')}">${e(t.nav.privacy)}</a> · <a href="${link(locale,'careers')}">${e(t.nav.careers)}</a><p>${e(t.footer.copyright)}. ${e(t.footer.rights)}</p></footer>`;
   const heading = `${title} | New Space`;
   const image = siteUrl ? new URL('assets/team.jpg',siteUrl).href : '';
   const canonical = siteUrl ? new URL(path,siteUrl).href : '';
-  const meta = `<meta property="og:type" content="website"><meta property="og:site_name" content="New Space"><meta property="og:title" content="${e(heading)}"><meta property="og:description" content="${e(description.slice(0,160))}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${e(heading)}"><meta name="twitter:description" content="${e(description.slice(0,160))}">${canonical ? `<link rel="canonical" href="${e(canonical)}"><meta property="og:url" content="${e(canonical)}"><link rel="alternate" hreflang="${locale==='en'?'ar':'en'}" href="${e(new URL(path.replace(/^en\//,'ar/').replace(/^ar\//,locale==='ar'?'en/':'ar/'),siteUrl).href)}">` : ''}${image ? `<meta property="og:image" content="${e(image)}"><meta name="twitter:image" content="${e(image)}">` : ''}`;
+  const meta = `<meta property="og:type" content="website"><meta property="og:site_name" content="New Space"><meta property="og:title" content="${e(heading)}"><meta property="og:description" content="${e(description.slice(0,160))}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${e(heading)}"><meta name="twitter:description" content="${e(description.slice(0,160))}">${canonical ? `<link rel="canonical" href="${e(canonical)}"><meta property="og:url" content="${e(canonical)}"><link rel="alternate" hreflang="${locale==='en'?'ar':'en'}" href="${e(new URL(alternatePath,siteUrl).href)}">` : ''}${image ? `<meta property="og:image" content="${e(image)}"><meta name="twitter:image" content="${e(image)}">` : ''}`;
   let html = shell.replace(/<html[^>]*>/,`<html lang="${locale}" dir="${locale==='ar'?'rtl':'ltr'}">`).replace(/<title>.*?<\/title>/s,`<title>${e(heading)}</title>`).replace(/<meta name="description"[^>]*>/,`<meta name="description" content="${e(description.slice(0,160))}">`).replace('</head>',meta + '</head>').replace(/<app-root>.*?<\/app-root>/s,`<app-root>${body}</app-root>`);
   const directory = join(output,path); mkdirSync(directory,{recursive:true}); writeFileSync(join(directory,'index.html'),html);
   routes.push({path,canonical});
   return html;
 }
 for (const locale of ['en','ar']) {
-  const home = page(locale);
-  if (locale==='en') writeFileSync(join(output,'index.html'),home);
+  page(locale); // the Arabic home page is the site root index.html
   for (const name of ['solutions','industries','methodology','company','contact','privacy','careers']) page(locale,name);
   for (const service of document.locales[locale].services) page(locale,'service',service);
 }

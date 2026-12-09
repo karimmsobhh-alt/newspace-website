@@ -31,7 +31,7 @@ Once credentials are supplied, this single command builds and starts all three s
 docker compose up --build -d
 ```
 
-Open `http://localhost:8088/en`, `http://localhost:8088/ar`, or `http://localhost:8088/admin`. Use `localhost` consistently: `http://127.0.0.1:8088` is a different browser origin. The API is accessible locally at `http://127.0.0.1:8080`; PostgreSQL deliberately has no published host port. Uploaded media is stored in PostgreSQL rather than an API filesystem volume. Both HTTP listeners bind only to the host's loopback address.
+Open `http://localhost:8088/` (Arabic), `http://localhost:8088/en` (English), or `http://localhost:8088/admin`. Use `localhost` consistently: `http://127.0.0.1:8088` is a different browser origin. The API is accessible locally at `http://127.0.0.1:8080`; PostgreSQL deliberately has no published host port. Uploaded media is stored in PostgreSQL rather than an API filesystem volume. Both HTTP listeners bind only to the host's loopback address.
 
 ```bash
 docker compose ps
