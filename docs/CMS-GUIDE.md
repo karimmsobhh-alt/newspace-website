@@ -1,6 +1,6 @@
 # Operate the New Space CMS
 
-The administrator interface is available at `/#/en/admin` or `/#/ar/admin`, after the static site's base path. On GitHub project Pages, that means `https://YOUR-ACCOUNT.github.io/YOUR-REPOSITORY/#/en/admin`. This URL is not a security boundary: the API enforces authentication and authorization for every administrator operation.
+The administrator interface is available at `/admin`, after the static site's base path (for example `https://newspacegroup.sa/admin`). It opens in the language last used in that browser (Arabic by default) and has its own language switch. Old links such as `/#/ar/admin` or `/ar/admin` redirect to `/admin`. This URL is not a security boundary: the API enforces authentication and authorization for every administrator operation.
 
 ## Sign in and prepare a content session
 

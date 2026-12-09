@@ -31,7 +31,7 @@ Once credentials are supplied, this single command builds and starts all three s
 docker compose up --build -d
 ```
 
-Open `http://localhost:8088/#/en`, `http://localhost:8088/#/ar`, or `http://localhost:8088/#/en/admin`. Use `localhost` consistently: `http://127.0.0.1:8088` is a different browser origin. The API is accessible locally at `http://127.0.0.1:8080`; PostgreSQL deliberately has no published host port. Uploaded media is stored in PostgreSQL rather than an API filesystem volume. Both HTTP listeners bind only to the host's loopback address.
+Open `http://localhost:8088/en`, `http://localhost:8088/ar`, or `http://localhost:8088/admin`. Use `localhost` consistently: `http://127.0.0.1:8088` is a different browser origin. The API is accessible locally at `http://127.0.0.1:8080`; PostgreSQL deliberately has no published host port. Uploaded media is stored in PostgreSQL rather than an API filesystem volume. Both HTTP listeners bind only to the host's loopback address.
 
 ```bash
 docker compose ps
@@ -86,7 +86,7 @@ npm run build
 npx ng serve --host 127.0.0.1 --port 3000 --proxy-config proxy.conf.json
 ```
 
-Open `http://localhost:3000/#/en`. `frontend/proxy.conf.json` forwards `/api/**` to `http://127.0.0.1:8080`. The supplied `npm start` script is also a development convenience, but its wide bind must not be exposed on an untrusted network. Do not deploy the Angular development server as your production server.
+Open `http://localhost:3000/en`. `frontend/proxy.conf.json` forwards `/api/**` to `http://127.0.0.1:8080`. The supplied `npm start` script is also a development convenience, but its wide bind must not be exposed on an untrusted network. Do not deploy the Angular development server as your production server.
 
 ## Configuration rules
 

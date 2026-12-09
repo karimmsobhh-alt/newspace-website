@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { SiteService, ApiError } from './site.service';
 import { AuthSession, CmsState, Inquiry, Locale, SiteDocument } from './models';
 import { ContentEditorComponent } from './content-editor.component';
@@ -9,7 +9,6 @@ import { ContentEditorComponent } from './content-editor.component';
 @Component({selector:'app-admin',standalone:true,imports:[CommonModule,FormsModule,RouterLink,ContentEditorComponent],templateUrl:'./admin.component.html'})
 export class AdminComponent {
   readonly site = inject(SiteService);
-  readonly route = inject(ActivatedRoute);
   readonly loggedIn = signal(false);
   readonly busy = signal(false);
   readonly notice = signal('');
@@ -31,7 +30,7 @@ export class AdminComponent {
   email=''; password=''; currentPassword=''; newPassword=''; search=''; statusFilter='';
   readonly sections = ['home','services','industries','methodology','engagements','company','contact','privacy','careers','nav','footer','settings'];
   constructor() {
-    this.site.setLocale(this.route.snapshot.paramMap.get('lang')==='ar'?'ar':'en');
+    this.site.setLocale(this.site.storedLocale());
     document.title='Content administration | New Space';
     if(this.site.token()) void this.restore();
   }

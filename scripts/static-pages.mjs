@@ -71,8 +71,15 @@ for (const locale of ['en','ar']) {
   for (const name of ['solutions','industries','methodology','company','contact','privacy','careers']) page(locale,name);
   for (const service of document.locales[locale].services) page(locale,'service',service);
 }
-writeFileSync(join(output,'robots.txt'),`User-agent: *\nAllow: /\nDisallow: ${base}api/\n${siteUrl ? 'Sitemap: '+new URL('sitemap.xml',siteUrl).href+'\n' : ''}`);
+writeFileSync(join(output,'robots.txt'),`User-agent: *\nAllow: /\nDisallow: ${base}api/\nDisallow: ${base}admin\n${siteUrl ? 'Sitemap: '+new URL('sitemap.xml',siteUrl).href+'\n' : ''}`);
 if (siteUrl) writeFileSync(join(output,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(route => `<url><loc>${e(route.canonical)}</loc></url>`).join('')}</urlset>\n`);
-writeFileSync(join(output,'404.html'),shell.replace(/<title>.*?<\/title>/s,'<title>Page not found | New Space</title>').replace('</head>','<meta name="robots" content="noindex"></head>').replace(/<app-root>.*?<\/app-root>/s,`<main class="boot"><h1>Page not found / الصفحة غير موجودة</h1><p><a href="${base}">Return to New Space / العودة إلى نيو سبيس</a></p></main>`).replace(/<script[^>]*src="[^"]+"[^>]*><\/script>/g,''));
+// The router uses path URLs. GitHub Pages has no rewrites, so:
+// - admin/index.html serves /admin with HTTP 200;
+// - 404.html is the full app shell, so any other deep link (including legacy /ar/admin)
+//   still boots Angular, which redirects or renders its own not-found page.
+const appShell = (title, body) => shell.replace(/<title>.*?<\/title>/s,`<title>${e(title)}</title>`).replace('</head>','<meta name="robots" content="noindex"></head>').replace(/<app-root>.*?<\/app-root>/s,`<app-root><main class="boot">${body}</main></app-root>`);
+mkdirSync(join(output,'admin'),{recursive:true});
+writeFileSync(join(output,'admin','index.html'),appShell('Content administration | New Space','<p>Loading… / جارٍ التحميل…</p>'));
+writeFileSync(join(output,'404.html'),appShell('Page not found | New Space',`<h1>Page not found / الصفحة غير موجودة</h1><p><a href="${base}">Return to New Space / العودة إلى نيو سبيس</a></p>`));
 writeFileSync(join(output,'.nojekyll'),'');
 console.log(`Generated ${routes.length} bilingual public HTML snapshots. CMS data is excluded.`);

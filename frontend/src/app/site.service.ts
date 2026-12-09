@@ -62,6 +62,15 @@ export class SiteService {
     this.locale.set(locale);
     document.documentElement.lang = locale;
     document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
+    try { localStorage.setItem('newspace-locale', locale); } catch { /* Choice applies to this page only. */ }
+  }
+  /** Last language the visitor used; routes without a language segment (such as /admin) start in it. */
+  storedLocale(fallback: Locale = 'ar'): Locale {
+    try {
+      const stored = localStorage.getItem('newspace-locale');
+      if (stored === 'en' || stored === 'ar') return stored;
+    } catch { /* Storage unavailable. */ }
+    return fallback;
   }
   asset(path: string): string { return new URL(path.replace(/^\//, ''), document.baseURI).toString(); }
   media(path: string): string {
