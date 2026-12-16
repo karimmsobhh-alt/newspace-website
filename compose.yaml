@@ -35,6 +35,12 @@ services:
       AllowedOrigins__0: ${FRONTEND_ORIGIN:-http://localhost:8088}
       ADMIN_EMAIL: ${ADMIN_EMAIL:?Set ADMIN_EMAIL in .env before starting}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env before starting; at least 12 characters}
+      # Inquiry emails (off while MAIL_HOST is blank) and Turnstile (off while its secret is blank).
+      Mail__Host: ${MAIL_HOST:-}
+      Mail__Port: ${MAIL_PORT:-587}
+      Mail__Username: ${MAIL_USERNAME:-}
+      Mail__Password: ${MAIL_PASSWORD:-}
+      Turnstile__SecretKey: ${TURNSTILE_SECRET_KEY:-}
     # Content, inquiries, sessions, and uploaded media all persist in PostgreSQL.
     ports:
       - "127.0.0.1:8080:8080"
@@ -47,6 +53,7 @@ services:
         BASE_HREF: /
         API_URL: ${API_URL:-}
         SITE_URL: ${SITE_URL:-}
+        TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
     restart: unless-stopped
     depends_on:
       - api

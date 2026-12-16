@@ -15,6 +15,8 @@ export class SiteService {
   readonly loadError = signal('');
   apiUrl = '';
   siteUrl = '';
+  /** Public Cloudflare Turnstile site key; blank disables the widget. */
+  turnstileSiteKey = '';
   private session: AuthSession | null = null;
 
   async initialize(): Promise<void> {
@@ -25,6 +27,8 @@ export class SiteService {
         const url = String(config.apiUrl || '').replace(/\/$/, '');
         this.apiUrl = /^https?:\/\//.test(url) ? url : '';
         this.siteUrl = String(config.siteUrl || '');
+        const key = String(config.turnstileSiteKey || '');
+        this.turnstileSiteKey = /^[0-9A-Za-z_-]{10,100}$/.test(key) ? key : '';
       }
       const stored = sessionStorage.getItem('newspace-session');
       if (stored) {

@@ -88,6 +88,17 @@ builder.Services.AddSingleton(dataSource);
 builder.Services.AddSingleton<Database>();
 builder.Services.AddSingleton<PasswordService>();
 builder.Services.AddSingleton<ContentValidator>();
+var mailOptions = builder.Configuration.GetSection("Mail").Get<MailOptions>() ?? new MailOptions();
+if (mailOptions.Enabled && (!Input.IsEmail(mailOptions.FromAddress) || !Input.IsEmail(mailOptions.NotifyTo) || mailOptions.NotifyCc.Any(cc => !string.IsNullOrWhiteSpace(cc) && !Input.IsEmail(cc)) || mailOptions.Port is < 1 or > 65535))
+{
+    Console.Error.WriteLine("Setup failed: Mail__FromAddress, Mail__NotifyTo and Mail__NotifyCc must be valid email addresses and Mail__Port a valid port.");
+    return 1;
+}
+builder.Services.AddSingleton(mailOptions);
+builder.Services.AddSingleton<InquiryMailer>();
+builder.Services.AddHostedService(services => services.GetRequiredService<InquiryMailer>());
+builder.Services.AddSingleton(builder.Configuration.GetSection("Turnstile").Get<TurnstileOptions>() ?? new TurnstileOptions());
+builder.Services.AddHttpClient<TurnstileVerifier>(client => client.Timeout = TimeSpan.FromSeconds(10));
 builder.Services.AddAuthentication(SessionAuthenticationHandler.SchemeName).AddScheme<AuthenticationSchemeOptions, SessionAuthenticationHandler>(SessionAuthenticationHandler.SchemeName, _ => { });
 builder.Services.AddAuthorization();
 builder.Services.AddRateLimiter(options => {
@@ -160,11 +171,20 @@ app.UseAuthorization();
 
 app.MapGet("/api/health", async (Database db, CancellationToken ct) => await db.IsReadyAsync(ct) ? Results.Ok(new { status = "ready" }) : Results.Json(new { status = "unavailable" }, statusCode: 503));
 app.MapGet("/api/content", async (Database db, CancellationToken ct) => Results.Json(await db.PublicContentAsync(ct)));
-app.MapPost("/api/inquiries", async (InquiryRequest request, Database db, CancellationToken ct) => {
+app.MapPost("/api/inquiries", async (InquiryRequest request, HttpContext context, Database db, InquiryMailer mailer, TurnstileVerifier turnstile, CancellationToken ct) => {
     if (!string.IsNullOrEmpty(request.Website)) return Results.BadRequest(new { message = "Unable to accept this submission." });
     var valid = Input.ValidateInquiry(request);
+    var arabic = request.Locale == "ar";
+    switch (await turnstile.VerifyAsync(request.TurnstileToken, context.Connection.RemoteIpAddress?.ToString(), ct))
+    {
+        case TurnstileResult.Rejected:
+            return Results.BadRequest(new { message = arabic ? "تعذّر التحقق من أنك لست روبوتًا. أعد المحاولة." : "Verification failed. Please complete the security check and try again." });
+        case TurnstileResult.Unavailable:
+            return Results.Json(new { message = arabic ? "خدمة التحقق غير متاحة حاليًا. حاول مرة أخرى بعد قليل." : "Verification is temporarily unavailable. Please try again shortly." }, statusCode: 503);
+    }
     var id = await db.CreateInquiryAsync(valid, ct);
-    return Results.Json(new { id, message = request.Locale == "ar" ? "تم استلام رسالتك. سيتواصل معك فريقنا قريبًا." : "Your inquiry has been received. Our team will contact you soon." }, statusCode: 201);
+    mailer.Enqueue(new InquiryMail(id, valid, DateTime.UtcNow));
+    return Results.Json(new { id, message = arabic ? "تم استلام رسالتك. سيتواصل معك فريقنا قريبًا." : "Your inquiry has been received. Our team will contact you soon." }, statusCode: 201);
 }).RequireRateLimiting("inquiry");
 app.MapPost("/api/auth/login", async (LoginRequest request, Database db, PasswordService passwords, CancellationToken ct) => {
     if (!Input.IsEmail(request.Email) || request.Password is null || request.Password.Length > 256 || request.Password.Length == 0) return Results.BadRequest(new { message = "Enter a valid email and password." });

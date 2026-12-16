@@ -6,7 +6,7 @@ namespace NewSpace.Api;
 
 public sealed record LoginRequest(string? Email, string? Password);
 public sealed record PasswordRequest(string? CurrentPassword, string? NewPassword);
-public sealed record InquiryRequest(string? Name, string? Email, string? Organization, string? Service, string? Phone, string? Message, string? Locale, string? Website);
+public sealed record InquiryRequest(string? Name, string? Email, string? Organization, string? Service, string? Phone, string? Message, string? Locale, string? Website, string? TurnstileToken = null);
 public sealed record InquiryPatch(string? Status, string? Notes);
 public sealed record ContentUpdate(JsonElement Document, long ExpectedVersion);
 public sealed record VersionRequest(long ExpectedVersion);

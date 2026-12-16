@@ -1,4 +1,4 @@
-import { Component, inject, signal, OnDestroy } from '@angular/core';
+import { Component, ElementRef, inject, signal, OnDestroy, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -6,6 +6,26 @@ import { Subscription } from 'rxjs';
 import { SiteService } from './site.service';
 import { CmsState, Locale, Service } from './models';
 import { IconComponent } from './icon.component';
+
+export const MAPS_URL = 'https://maps.app.goo.gl/wj8riLg6QUjbqS9i8';
+export const whatsappUrl = (phone?: string) => 'https://wa.me/' + (phone || '+966 11 486 8420').replace(/\D/g, '');
+
+interface TurnstileApi {
+  render(host: HTMLElement, options: Record<string, unknown>): string;
+  reset(widget: string): void;
+  remove(widget: string): void;
+}
+let turnstileScript: Promise<TurnstileApi> | null = null;
+function loadTurnstile(): Promise<TurnstileApi> {
+  return turnstileScript ??= new Promise<TurnstileApi>((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async = true;
+    script.onload = () => resolve((window as unknown as { turnstile: TurnstileApi }).turnstile);
+    script.onerror = () => { turnstileScript = null; script.remove(); reject(new Error('Turnstile failed to load')); };
+    document.head.appendChild(script);
+  });
+}
 
 @Component({ selector: 'app-public', standalone: true, imports: [CommonModule, FormsModule, RouterLink, IconComponent], templateUrl: './public.component.html' })
 export class PublicComponent implements OnDestroy {
@@ -40,7 +60,36 @@ export class PublicComponent implements OnDestroy {
       this.updateTitle();
     });
   }
-  ngOnDestroy() { this.subscription.unsubscribe(); }
+  ngOnDestroy() { this.subscription.unsubscribe(); this.removeTurnstile(); }
+
+  private turnstile: TurnstileApi | null = null;
+  private turnstileWidget: string | null = null;
+  private turnstileToken = '';
+  /** Renders the Turnstile widget whenever the inquiry form appears; the form is re-created after each send or page change. */
+  @ViewChild('turnstileHost') set turnstileHost(host: ElementRef<HTMLElement> | undefined) {
+    this.removeTurnstile();
+    if (host) void this.renderTurnstile(host.nativeElement);
+  }
+  private async renderTurnstile(host: HTMLElement) {
+    try { this.turnstile = await loadTurnstile(); }
+    catch { this.error.set(this.text('The security check could not load. Check your connection and reload the page.', 'تعذّر تحميل التحقق الأمني. تحقّق من اتصالك وأعد تحميل الصفحة.')); return; }
+    if (!host.isConnected || host.childElementCount) return;
+    this.turnstileWidget = this.turnstile.render(host, {
+      sitekey: this.site.turnstileSiteKey,
+      language: this.site.locale(),
+      callback: (token: string) => { this.turnstileToken = token; },
+      'expired-callback': () => { this.turnstileToken = ''; },
+      'error-callback': () => { this.turnstileToken = ''; },
+    });
+  }
+  private removeTurnstile() {
+    if (this.turnstile && this.turnstileWidget) try { this.turnstile.remove(this.turnstileWidget); } catch { /* already gone with its DOM */ }
+    this.turnstileWidget = null; this.turnstileToken = '';
+  }
+  private resetTurnstile() {
+    this.turnstileToken = '';
+    if (this.turnstile && this.turnstileWidget) try { this.turnstile.reset(this.turnstileWidget); } catch { /* re-rendered on next form */ }
+  }
   get t() { return this.site.text(); }
   get settings() { return this.site.document()?.settings; }
   get isArabic() { return this.site.locale() === 'ar'; }
@@ -51,6 +100,10 @@ export class PublicComponent implements OnDestroy {
     void this.router.navigate(this.site.path(locale, target), { queryParamsHandling: 'preserve' });
   }
   text(en: string, ar: string) { return this.isArabic ? ar : en; }
+  /** Office location: Al-Akaria Plaza, Olaya Road, Riyadh. */
+  readonly mapsUrl = MAPS_URL;
+  /** The main company number is also the WhatsApp Business number; wa.me opens the app on mobile and WhatsApp Web on desktop. */
+  whatsappUrl() { return whatsappUrl(this.settings?.phone); }
   skipToContent() { document.getElementById('main-content')?.focus(); }
   arrow() { return this.isArabic ? '←' : '→'; }
   icon(id: string) {
@@ -80,12 +133,20 @@ export class PublicComponent implements OnDestroy {
       this.error.set(this.text('Enter a name of at least two characters, a valid email and a service of interest.', 'أدخل اسمًا من حرفين على الأقل وبريدًا إلكترونيًا صالحًا واختر الخدمة المطلوبة.'));
       return;
     }
+    const verified = this.site.turnstileSiteKey ? { turnstileToken: this.turnstileToken } : {};
+    if (this.site.turnstileSiteKey && !this.turnstileToken) {
+      this.error.set(this.text('Please complete the security check before sending.', 'يرجى إكمال التحقق الأمني قبل الإرسال.'));
+      return;
+    }
     this.submitting.set(true);
     try {
-      await this.site.request('/api/inquiries', { method: 'POST', body: JSON.stringify({ ...this.form, locale: this.site.locale() }) });
+      await this.site.request('/api/inquiries', { method: 'POST', body: JSON.stringify({ ...this.form, ...verified, locale: this.site.locale() }) });
       this.sent.set(true);
       this.form = { name: '', email: '', organization: '', service: 'not-sure', phone: '', message: '', website: '' };
-    } catch { this.error.set(this.t?.contact.error || 'Unable to send your inquiry.'); }
+    } catch {
+      this.error.set(this.t?.contact.error || 'Unable to send your inquiry.');
+      this.resetTurnstile(); // a token is single-use
+    }
     finally { this.submitting.set(false); }
   }
 }

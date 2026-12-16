@@ -35,6 +35,7 @@ jobs:
         env:
           API_URL: ${{ vars.API_URL }}
           SITE_URL: ${{ vars.SITE_URL }}
+          TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
         run: |
           node <<'NODE'
           const fs = require('node:fs');
@@ -51,7 +52,7 @@ jobs:
               throw new Error('SITE_URL must be the real public HTTPS site URL without credentials, query, or fragment.');
             }
           }
-          fs.writeFileSync('public/config.json', JSON.stringify({apiUrl: url.origin, siteUrl: site}) + '\n');
+          fs.writeFileSync('public/config.json', JSON.stringify({apiUrl: url.origin, siteUrl: site, turnstileSiteKey: (process.env.TURNSTILE_SITE_KEY || '').trim()}) + '\n');
           NODE
       - name: Install locked dependencies
         working-directory: frontend
