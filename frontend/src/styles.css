@@ -23,3 +23,31 @@ html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{letter-spacing:0;line-height:
 .load-older{margin-top:22px}
 
 .fallback-notice{padding-bottom:18px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+
+/* Theme toggle + dark theme (public site only: <html data-theme="dark">; the CMS removes the attribute) */
+.theme-button{display:inline-flex;align-items:center;justify-content:center;width:40px;height:44px;color:#293c47;transition:color .2s}.theme-button:hover{color:var(--teal)}.theme-button app-icon{width:20px;height:20px}
+html[data-theme=dark]{--ink:#e6edf0;--teal:#4cbcc4;--slate:#a3b2b9;--paper:#0f1c27;--ice:#12252f;--line:#22333f;--bg:#0a141d;color-scheme:dark;background:var(--bg)}
+html[data-theme=dark] body{background:var(--bg);color:var(--ink)}
+html[data-theme=dark] .site-header{background:var(--bg);border-color:var(--line)}
+html[data-theme=dark] .brand img{background:#f4f5f2;padding:5px 9px;border-radius:4px}
+html[data-theme=dark] .desktop-nav a,html[data-theme=dark] .trust-strip>div,html[data-theme=dark] .theme-button,html[data-theme=dark] label{color:#c9d5da}
+html[data-theme=dark] .desktop-nav a.active,html[data-theme=dark] .desktop-nav a:hover,html[data-theme=dark] .theme-button:hover{color:var(--teal)}
+html[data-theme=dark] .button{background:var(--teal);border-color:var(--teal);color:#04141a}html[data-theme=dark] .button:hover{background:#6fd0d6;border-color:#6fd0d6}
+html[data-theme=dark] .button.light{background:#fff;border-color:#fff;color:#0b2035}html[data-theme=dark] .button.light:hover{background:#e3eef0}
+html[data-theme=dark] .button.outline{background:transparent;color:var(--ink);border-color:#3a515c}html[data-theme=dark] .button.outline:hover{background:var(--ice)}
+html[data-theme=dark] .skip-link{background:var(--teal);color:#04141a}
+html[data-theme=dark] .hero-note,html[data-theme=dark] .photo-note,html[data-theme=dark] .footer-wordmark span,html[data-theme=dark] .footer-bottom{color:#8c9ba2}
+html[data-theme=dark] .hero-visual figcaption{background:#132330;color:var(--slate)}
+html[data-theme=dark] .hero-visual img{filter:brightness(.9)}
+html[data-theme=dark] .industry-card{background:#16283a}html[data-theme=dark] .industry-card:hover{box-shadow:0 4px 28px #00000066}
+html[data-theme=dark] .engagement-card{background:#183140}
+html[data-theme=dark] .closing-cta{background-color:#06101a;border-top:1px solid var(--line)}
+html[data-theme=dark] .scope-panel .scope-item,html[data-theme=dark] .vision-panel article+article{border-color:#26404b}
+html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background:#0d1a24;border-color:#30444f;color:var(--ink)}
+html[data-theme=dark] input:hover,html[data-theme=dark] select:hover,html[data-theme=dark] textarea:hover{border-color:#4f6c75}
+html[data-theme=dark] input.invalid{background:#2a1512;border-color:#d0705f}
+html[data-theme=dark] .form-error{background:#2a1512;border-color:#6b2f24;color:#f3b4a6}
+html[data-theme=dark] .notice{background:#10261b;border-color:#2e5a40;color:#a8d9b8}
+html[data-theme=dark] .success-mark{color:#04141a}
+html[data-theme=dark] .ecosystem-list span{border-color:#30444f}
+@media(max-width:650px){.header-actions{gap:10px}.theme-button{width:36px}}

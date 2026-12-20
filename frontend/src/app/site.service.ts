@@ -1,6 +1,8 @@
 import { Injectable, signal } from '@angular/core';
 import { AuthSession, Locale, SiteDocument } from './models';
 
+export type Theme = 'light' | 'dark';
+
 export class ApiError extends Error {
   constructor(public status: number, message: string) { super(message); }
 }
@@ -59,6 +61,47 @@ export class SiteService {
         this.loadError.set('Content is unavailable. Please contact info@newspacegroup.sa.');
       }
     }
+  }
+
+  /** Public-site colour theme. An explicit choice is remembered; otherwise the system setting is followed. */
+  private themeExplicit = false; // declared first: initialTheme() below may set it
+  readonly theme = signal<Theme>(this.initialTheme());
+  private themeMedia: MediaQueryList | null = null;
+  private themeActive = false;
+  private readonly onSystemTheme = (event: MediaQueryListEvent) => {
+    if (this.themeExplicit) return;
+    this.theme.set(event.matches ? 'dark' : 'light');
+    if (this.themeActive) this.applyTheme();
+  };
+
+  private initialTheme(): Theme {
+    try {
+      const stored = localStorage.getItem('newspace-theme');
+      if (stored === 'dark' || stored === 'light') { this.themeExplicit = true; return stored; }
+    } catch { /* Storage unavailable. */ }
+    return typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  /** Applies the theme to <html>; called by public pages. */
+  applyTheme(): void {
+    this.themeActive = true;
+    document.documentElement.setAttribute('data-theme', this.theme());
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', this.theme() === 'dark' ? '#0a141d' : '#0b2035');
+    if (!this.themeMedia && typeof matchMedia === 'function') {
+      this.themeMedia = matchMedia('(prefers-color-scheme: dark)');
+      this.themeMedia.addEventListener('change', this.onSystemTheme);
+    }
+  }
+  /** Removes the theme so the CMS always renders in its light design. */
+  clearTheme(): void {
+    this.themeActive = false;
+    document.documentElement.removeAttribute('data-theme');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#0b2035');
+  }
+  toggleTheme(): void {
+    this.theme.set(this.theme() === 'dark' ? 'light' : 'dark');
+    this.themeExplicit = true;
+    try { localStorage.setItem('newspace-theme', this.theme()); } catch { /* Choice applies to this page only. */ }
+    this.applyTheme();
   }
 
   text() { return this.document()?.locales[this.locale()]; }

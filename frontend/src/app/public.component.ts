@@ -42,6 +42,7 @@ export class PublicComponent implements OnDestroy {
   readonly detail = signal<Service | null>(null);
   form = { name: '', email: '', organization: '', service: 'not-sure', phone: '', message: '', website: '' };
   constructor() {
+    this.site.applyTheme();
     this.subscription = this.route.paramMap.subscribe(params => {
       this.site.setLocale(this.route.snapshot.data['lang'] === 'en' ? 'en' : 'ar');
       this.page.set(params.get('page') || (params.get('id') ? 'service' : 'home'));
@@ -60,7 +61,8 @@ export class PublicComponent implements OnDestroy {
       this.updateTitle();
     });
   }
-  ngOnDestroy() { this.subscription.unsubscribe(); this.removeTurnstile(); }
+  ngOnDestroy() { this.subscription.unsubscribe(); this.removeTurnstile(); this.site.clearTheme(); }
+  get isDark() { return this.site.theme() === 'dark'; }
 
   private turnstile: TurnstileApi | null = null;
   private turnstileWidget: string | null = null;
